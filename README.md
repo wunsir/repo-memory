@@ -2,53 +2,41 @@
 
 [English](./README.md) | [简体中文](./README.zh-CN.md)
 
-`repo-memory` is a lightweight skill for repository-aware coding work.
+`repo-memory` is a lightweight skill that gives an AI agent durable repository context.
 
-It helps an AI agent understand a codebase before making changes, preserve local conventions, separate facts from inference, and avoid unnecessary documentation churn.
+It is designed for long-running development in real codebases: understanding architecture and local conventions before editing, preserving continuity across sessions, and supporting parallel work across multiple windows or agents.
 
-## What This Repository Contains
+## Why Use It
 
-- `SKILL.md`: the skill definition and operating instructions
-- `openai.yaml`: display metadata for skill-based tooling
-- `memory-file-templates.md`: optional templates used only when the user explicitly asks to initialize or update repository memory
+- Keep repository context stable over long development cycles
+- Help the agent read the codebase before making changes
+- Preserve existing architecture, patterns, and coding style
+- Reduce repeated re-explanation across sessions
+- Make parallel development safer and more consistent
+
+## Recommended Usage
+
+For tools such as Codex, the best default is to give the repository URL directly to the AI agent and ask it to install the skill.
+
+```text
+Install the skill from https://github.com/<your-account>/repo-memory
+```
+
+Whether this works automatically depends on the host tool's skill installation support.
 
 ## What The Skill Does
 
 - Reads enough repository context before editing code
 - Detects whether a repository is empty, early, active, or mature
-- Prefers existing project structure and patterns over invented abstractions
-- Treats memory files as navigation aids instead of governance machinery
-- Updates project memory only on explicit request
+- Separates facts, inferences, and confirmed user intent
+- Treats memory files as lightweight navigation, not heavy process
+- Creates or updates memory docs only on explicit request
 
-## Intended Use
+## Repository Contents
 
-Use this skill when an AI agent is working inside a repository and should:
-
-- understand project context first
-- stay within the requested execution boundary
-- preserve existing patterns
-- avoid guessing product intent
-- keep memory docs factual and low-noise
-
-## Basic Usage
-
-1. Place this repository, or at minimum `SKILL.md` and `openai.yaml`, inside your skills directory.
-2. Make the skill available to your agent runtime.
-3. Invoke `repo-memory` when starting work in a new or partially familiar codebase.
-
-Exact installation details depend on the host tool that loads skills.
-
-## Design Principles
-
-- Context before edits
-- Facts before inference
-- Small, local changes by default
-- Quiet execution unless a real conflict appears
-- Explicit user approval for product intent and memory updates
-
-## Publishing Notes
-
-This repository is intentionally small. The core value is the skill behavior in `SKILL.md`, with optional templates kept separate so downstream users can adopt only what they need.
+- `SKILL.md`: the core skill definition
+- `openai.yaml`: skill metadata
+- `memory-file-templates.md`: optional templates for memory initialization and updates
 
 ## License
 
